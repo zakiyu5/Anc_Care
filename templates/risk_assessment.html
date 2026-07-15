@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-shadow">
+                <div class="card-header bg-warning"><h4 class="mb-0"><i class="bi bi-clipboard2"></i> Risk Assessment for {{ patient.name }}</h4></div>
+                <div class="card-body">
+                    <form method="POST">
+                        <p>Check all that apply:</p>
+                        <div class="mb-3">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="maternal_age" value="1"> <label>Maternal age ≥ 35</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="previous_complications" value="1"> <label>Previous pregnancy complications</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="high_blood_pressure" value="1"> <label>High blood pressure</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="diabetes" value="1"> <label>Diabetes</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="multiple_pregnancy" value="1"> <label>Multiple pregnancy (twins/triplets)</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="previous_cesarean" value="1"> <label>Previous cesarean section</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="severe_anemia" value="1"> <label>Severe anemia</label></div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="history_miscarriage" value="1"> <label>History of miscarriage</label></div>
+                        </div>
+                        <div class="mb-3"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="2"></textarea></div>
+                        <button type="submit" class="btn btn-warning"><i class="bi bi-clipboard2-check"></i> Assess Risk</button>
+                        <a href="{{ url_for('patient_detail', patient_id=patient.id) }}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

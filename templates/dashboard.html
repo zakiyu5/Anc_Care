@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <h3 class="mb-4"><i class="bi bi-speedometer2"></i> ANC Dashboard</h3>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3"><div class="stat-card"><h6>Total Mothers</h6><div class="stat-number text-primary">{{ total_patients }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #dc3545;"><h6>High Risk</h6><div class="stat-number text-danger">{{ high_risk }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #ffc107;"><h6>Today's Appointments</h6><div class="stat-number text-warning">{{ today_appointments }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #6c757d;"><h6>Missed Appointments</h6><div class="stat-number text-secondary">{{ missed_appointments }}</div></div></div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card card-shadow"><div class="card-header bg-light">Recent Registrations</div>
+                <ul class="list-group list-group-flush">{% for p in recent_patients %}<li class="list-group-item d-flex justify-content-between"><a href="{{ url_for('patient_detail', patient_id=p.id) }}">{{ p.name }}</a><span class="badge bg-secondary">{{ p.created_at.strftime('%Y-%m-%d') }}</span></li>{% else %}<li class="list-group-item text-muted">No patients</li>{% endfor %}</ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-shadow"><div class="card-header bg-light">Upcoming Appointments</div>
+                <ul class="list-group list-group-flush">{% for a in upcoming %}<li class="list-group-item d-flex justify-content-between"><span>{{ a.patient.name }}</span><span class="badge bg-primary">{{ a.appointment_date.strftime('%Y-%m-%d') }} {{ a.appointment_time }}</span></li>{% else %}<li class="list-group-item text-muted">No upcoming</li>{% endfor %}</ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

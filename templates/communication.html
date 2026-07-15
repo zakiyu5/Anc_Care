@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <h3><i class="bi bi-chat"></i> Communication Center</h3>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card card-shadow"><div class="card-header bg-light">Send Message</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('send_message') }}">
+                        <div class="mb-3"><label class="form-label">Select Mother</label>
+                            <select name="patient_id" class="form-select" required>
+                                {% for p in patients %}<option value="{{ p.id }}">{{ p.name }} ({{ p.patient_id }})</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3"><label class="form-label">Subject</label><input type="text" name="subject" class="form-control" required></div>
+                        <div class="mb-3"><label class="form-label">Message</label><textarea name="content" class="form-control" rows="4" required></textarea></div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-shadow"><div class="card-header bg-light">Recent Messages</div>
+                <ul class="list-group list-group-flush">{% for m in messages %}<li class="list-group-item"><strong>{{ m.patient.name }}</strong> – {{ m.subject }}<br><small class="text-muted">{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</small></li>{% else %}<li class="list-group-item text-muted">No messages</li>{% endfor %}</ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

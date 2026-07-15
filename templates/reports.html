@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <h3><i class="bi bi-bar-chart"></i> Reports</h3>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3"><div class="stat-card"><h6>Total Mothers</h6><div class="stat-number text-primary">{{ total }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #dc3545;"><h6>High Risk</h6><div class="stat-number text-danger">{{ high_risk }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #ffc107;"><h6>Scheduled Appointments</h6><div class="stat-number text-warning">{{ scheduled }}</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="border-left-color: #198754;"><h6>Completed</h6><div class="stat-number text-success">{{ completed }}</div></div></div>
+    </div>
+    <div class="card card-shadow mb-4"><div class="card-header bg-light">Monthly Trend</div><div class="card-body"><canvas id="trendChart" height="100"></canvas></div></div>
+    <div class="card card-shadow"><div class="card-body"><h5><i class="bi bi-download"></i> Export</h5><a href="{{ url_for('export_reports_csv') }}" class="btn btn-success"><i class="bi bi-file-earmark-spreadsheet"></i> Export CSV</a></div></div>
+</div>
+<script>const ctx=document.getElementById('trendChart').getContext('2d');const months=[{% for m in monthly_data %}'{{ m.month }}',{% endfor %}];const counts=[{% for m in monthly_data %}{{ m.count }},{% endfor %}];new Chart(ctx,{type:'bar',data:{labels:months,datasets:[{label:'Appointments',data:counts,backgroundColor:'rgba(111,66,193,0.6)'}]}});</script>
+{% endblock %}

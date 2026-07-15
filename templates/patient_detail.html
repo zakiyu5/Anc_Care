@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><h3><i class="bi bi-person-circle"></i> {{ patient.name }}</h3><p class="text-muted">ID: {{ patient.patient_id }} | Age: {{ patient.age }} | Phone: {{ patient.phone }} | Risk: <span class="badge {% if patient.risk_level == 'High' %}bg-danger{% elif patient.risk_level == 'Moderate' %}bg-warning{% else %}bg-success{% endif %}">{{ patient.risk_level }}</span></p></div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('schedule_appointment', patient_id=patient.id) }}" class="btn btn-success"><i class="bi bi-calendar-plus"></i> Schedule</a>
+            <a href="{{ url_for('risk_assessment', patient_id=patient.id) }}" class="btn btn-warning"><i class="bi bi-clipboard2"></i> Risk Assessment</a>
+            <a href="{{ url_for('patients') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6"><div class="card card-shadow"><div class="card-header bg-light">Appointments</div><div class="card-body p-0"><ul class="list-group list-group-flush">{% for a in appointments %}<li class="list-group-item d-flex justify-content-between"><span>{{ a.appointment_date.strftime('%Y-%m-%d') }} {{ a.appointment_time }}</span><span class="badge bg-{% if a.status == 'Scheduled' %}primary{% elif a.status == 'Completed' %}success{% elif a.status == 'Missed' %}danger{% else %}secondary{% endif %}">{{ a.status }}</span></li>{% else %}<li class="list-group-item text-muted">No appointments</li>{% endfor %}</ul></div></div></div>
+        <div class="col-md-6"><div class="card card-shadow"><div class="card-header bg-light">Risk Assessments</div><div class="card-body">{% for r in risk_assessments %}<div class="border-bottom pb-2 mb-2"><span class="badge bg-{% if r.risk_level == 'High' %}danger{% elif r.risk_level == 'Moderate' %}warning{% else %}success{% endif %}">{{ r.risk_level }}</span> <small class="text-muted">{{ r.assessed_date.strftime('%Y-%m-%d') }}</small></div>{% else %}<p class="text-muted">No assessments</p>{% endfor %}</div></div></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="bi bi-bell"></i> Reminders</h3>
+        <form method="POST" action="{{ url_for('send_all_reminders') }}">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Send All Reminders</button>
+        </form>
+    </div>
+    <div class="card card-shadow"><div class="card-body p-0">
+        <table class="table table-hover mb-0"><thead class="table-light"><tr><th>Patient</th><th>Message</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>{% for r in reminders %}<tr><td>{{ r.patient.name }}</td><td>{{ r.message }}</td><td>{{ r.reminder_type.replace('_', ' ') }}</td><td>{% if r.is_sent %}<span class="badge bg-success">Sent</span>{% else %}<span class="badge bg-warning">Pending</span>{% endif %}</td></tr>{% else %}<tr><td colspan="4" class="text-muted text-center">No pending reminders</td></tr>{% endfor %}</tbody>
+        </table>
+    </div></div>
+</div>
+{% endblock %}
